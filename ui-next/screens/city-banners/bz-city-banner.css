@@ -337,13 +337,13 @@
 }
 /* STATUS-RELIGION: city-banner__status-religion relative flex flex-row */
 .bz-flags .city-banner__status-religion {
+  z-index: 2;
   position: absolute;
-  bottom: -0.9444444444rem;
-  left: -0.4444444444rem;  /* straddle */
+  height: 1.3333333333rem;
+  top: -0.2222222222rem;
+  justify-content: center;
+  align-items: center;
   /* background-color: #0aaa;  /* DEBUG */
-}
-.bz-flags.city-banner--original-capital .city-banner__status-religion {
-  left: -0.5555555556rem;  /* straddle */
 }
 /* STATUS, TRADE-NETWORK:
    city-banner__status flex justify-center align-center opacity-100 pointer-events-auto
@@ -360,25 +360,56 @@
    city-banner__trade-network-icon absolute w-full h-full bg-no-repeat */
 /* RELIGION-SYMBOL:
    city-banner__religion-symbol [religion-symbol--right] */
+.bz-flags .bz-city-banner__infected,
+.bz-flags .city-banner__trade-network,
 .bz-flags .city-banner__status,
-.bz-flags .city-banner__religion,
-.bz-flags .city-banner__trade-network {
+.bz-flags .city-banner__religion {
   position: relative;
 }
+.bz-flags .city-banner__religion {
+  flex-direction: row-reverse;
+}
+.bz-flags .bz-city-banner__infected-background,
+.bz-flags .city-banner__trade-network-background,
 .bz-flags .city-banner__status-background,
 .bz-flags .city-banner__religion-symbol-bg,
-.bz-flags .city-banner__trade-network-background {
+.bz-flags .bz-city-banner__conquered,
+.bz-flags .bz-city-banner__connections-background {
   position: relative;
-  height: 1.2222222222rem;
-  width: 1.2222222222rem;
+  height: 1.3333333333rem;
+  width: 1.3333333333rem;
   margin: 0 0.1111111111rem;
   border-radius: 50%;
+  filter: drop-shadow(0 0.1111111111rem 0 #0005);
 }
+.bz-flags.city-banner--hostile .city-banner__city-state-border,
+.bz-flags.city-banner--citystate .city-banner__city-state-border,
+.bz-flags.city-banner--village .city-banner__city-state-border,
+.bz-flags .city-banner__city-state-ring {
+  /* overall banner shadow */
+  filter: drop-shadow(0 0.1666666667rem 0 #0005);
+}
+.bz-flags.city-banner--hostile .city-banner__city-state-ring,
+.bz-flags.city-banner--citystate .city-banner__city-state-ring,
+.bz-flags.city-banner--village .city-banner__city-state-ring {
+  /* don't cast internal shadows */
+  filter: none;
+}
+.bz-flags .city-banner__religion-symbol-bg.religion-bg--right {
+  margin-left: -0.4444444444rem;
+}
+.bz-flags .bz-city-banner__infected-icon,
+.bz-flags .city-banner__trade-network-icon,
 .bz-flags .city-banner__status-icon,
 .bz-flags .city-banner__religion-symbol,
-.bz-flags .city-banner__trade-network-icon {
-  height: 1.2222222222rem;
-  width: 1.2222222222rem;
+.bz-flags .city-banner__conquered-icon,
+.bz-flags .bz-city-banner__connections-icon {
+  position: absolute;
+  height: 1.3333333333rem;
+  width: 1.3333333333rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
 }
 .bz-flags.city-banner--village .city-banner__status,
 .bz-flags .city-banner__status.hidden {
@@ -387,65 +418,74 @@
 .bz-flags .city-banner__status-background {
   background-color: var(--bz-color-primary-3);
 }
+.bz-flags.city-banner--unhappy .city-banner__status-background,
 .bz-flags.city-banner--angry .city-banner__status-background {
   background-color: var(--bz-color-negative);
+}
+.bz-flags.city-banner--angry .city-banner__status-background {
   filter: drop-shadow(0 0 0.333rem var(--bz-color-negative));
 }
+.bz-flags.city-banner--joyous .city-banner__status-background,
 .bz-flags.city-banner--ecstatic .city-banner__status-background {
-  background-color: white;
+  background-color: #fef1a1;
+}
+.bz-flags.city-banner--ecstatic .city-banner__status-background {
   filter: drop-shadow(0 0 0.333rem #fef1a1);
 }
-.bz-flags.city-banner--infected .city-banner__status-background {
-  background-color: var(--bz-color-negative);
-  filter: drop-shadow(0 0 0.111rem #cf0) drop-shadow(0 0 0.333rem #fd0);
+.bz-flags .bz-city-banner__infected-background {
+  background-color: #cc2222;  /* sampled from yield_plague icon */
 }
 .bz-flags .city-banner__status-icon {
   background-size: 150%;
-  background-position: center center;
+}
+.bz-flags .bz-city-banner__infected-icon {
+  background-size: 133%;
 }
 .bz-flags .city-banner__religion {
-  display: none;
-}
-.bz-flags.city-banner--has-religion .city-banner__religion {
   display: flex;
 }
 .bz-flags .city-banner__religion-symbol-bg {
-  position: relative;
+}
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol-bg {
+  background-color: #12151f;
+  border: 0.0555555556rem solid #c2c4cc;  /* var(--bz-color-accent-2); */
+}
+.bz-flags.city-banner--has-religion .city-banner__religion-symbol-bg {
   background-color: #dadada;  /* brighten translucent religion icons */
   border: 0.1111111111rem solid #333640;  /* var(--bz-color-primary-3); */
 }
-.bz-flags .city-banner__religion-symbol {
-  position: absolute;
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol {
+  top: -0.0555555556rem;
+  left: -0.0555555556rem;
+  background-size: 85%;
+}
+.bz-flags.city-banner--has-religion .city-banner__religion-symbol {
   top: -0.1111111111rem;
   left: -0.1111111111rem;
-  background-size: 95%;
-}
-.bz-flags .city-banner__trade-network .city-banner__trade-network--hidden {
-  display: none;
+  background-size: 90%;
 }
 .bz-flags .city-banner__trade-network-background {
-  background-color: var(--bz-color-primary-3);
-  border: 0.0555555556rem solid #8c7e62;  /* var(--bz-color-secondary-2) */
+  background-color: var(--bz-color-negative-bg);
+  border: 0.1111111111rem solid #cc2222;  /* sampled from yield_plague icon */
 }
 .bz-flags .city-banner__trade-network-icon {
-  background-size: 100%;
-  background-position: center center;
-  line-height: 1.2222222222rem;
+  background-image: url(blp:fi_trade_route_64);
+  fxs-background-image-tint: #ee3333;  /* plague red, brighter */
+  background-size: 90%;
+}
+.bz-flags .bz-city-banner__connections-background {
+  background-color: var(--bz-color-diplomacy-bg);
+  border: 0.1111111111rem solid #afb7cf;  /* var(--bz-color-diplomacy-fg) */
+}
+.bz-flags .bz-city-banner__connections-background,
+.bz-flags .bz-city-banner__connections-icon {
+  height: 1.5555555556rem;
+  width: 1.5555555556rem;
+}
+.bz-flags .bz-city-banner__connections-icon {
+  line-height: 1.5555555556rem;
   text-align: center;
-  color: var(--bz-color-secondary-1);
-}
-.bz-flags.city-banner--disconnected .city-banner__trade-network-background {
-  border-color: #dc1e46;  /* var(--bz-color-negative) */
-  background-color: var(--bz-color-negative-bg);
-}
-.bz-flags.city-banner--disconnected .city-banner__trade-network-icon {
-  background-image: url(blp:fi_trade_route_64);
-  fxs-background-image-tint: var(--bz-color-negative);
   color: white;
-}
-.bz-flags.city-banner--unconnected .city-banner__trade-network-icon {
-  background-image: url(blp:fi_trade_route_64);
-  color: transparent;
 }
 /* POPULATION-CONTAINER:
    city-banner__population-container city-banner__queue-container
@@ -694,30 +734,17 @@
 }
 /* CONQUERED: flex-auto -mr-3 flex flex-col */
 .bz-flags .bz-city-banner__conquered {
-  position: relative;
-  margin: 0;
-  left: 50%;
+  /* defined with status-religion-trade icons below */
 }
 /* CONQUERED-ICON:
    city-banner__conquered-icon relative size-14 -mr-6 bg-cover bg-no-repeat flex */
 .bz-flags .city-banner__conquered-icon {
+  /* more settings with status-religion selectors above */
   display: none;
-  position: absolute;
-  height: 1.7777777778rem;
-  width: 2.6666666667rem;
-  top: -0.1111111111rem;
-  /* alternate metrics for centering in NAME instead of STRETCH */
-  /* top: -1rem; */
-  /* left: 0.8888888889rem; */
   margin: 0;
-  transform: translateX(-50%) scale(1);
-  background-image: url(blp:icon-conquered);
-  background-position: center;
+  background-image: url(blp:dip_icon_conquered);
+  background-size: 100%;
   /* background-color: #fffa;  /* DEBUG */
-}
-.bz-flags.city-banner--original-capital .city-banner__conquered-icon {
-  /* alternate metrics for centering in NAME instead of STRETCH */
-  /* left: 0.7222222222rem; */
 }
 .bz-flags.city-banner--conquered .city-banner__conquered-icon {
   display: flex;

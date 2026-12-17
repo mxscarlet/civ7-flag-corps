@@ -2,7 +2,6 @@ import TooltipManager from '/core/ui/tooltips/tooltip-manager.js';
 import { getTownFocusInfo } from '/bz-flag-corps/ui-next/screens/city-banners/bz-city-banner.js';
 
 const BZ_TARGETS = [
-    ".bz-city-banner__conquered",
     ".bz-city-banner__town-focus-container",
     ".city-banner__capital-star",
     ".city-banner__city-state-container",
@@ -10,6 +9,10 @@ const BZ_TARGETS = [
     ".city-banner__original-capital-star",
     ".city-banner__queue-container",
     ".city-banner__status-religion",
+    ".bz-city-banner__conquered",
+    ".bz-city-banner__infected",
+    ".city-banner__trade-network",
+    ".bz-city-banner__connections",
 ];
 
 // custom & adapted icons

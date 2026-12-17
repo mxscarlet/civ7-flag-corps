@@ -1,11 +1,30 @@
 import { createSignal, onMount, onCleanup } from '../../../../core/vendor/solid-js/dist/solid.js';
 import { createStore } from '../../../../core/vendor/solid-js/store/dist/store.js';
+import LensManager, { LensLayerDisabledEventName, LensLayerEnabledEventName } from '../../../../core/ui/lenses/lens-manager.js';
 import { ComponentID } from '../../../../core/ui/utilities/utilities-component-id.js';
 import { Icon } from '../../../../core/ui/utilities/utilities-image.js';
 import { ModelRegistry, ModelLifecycle } from '../../../../core/ui-next/services/model-registry.js';
 import { createArraySignal } from '../../../../core/ui-next/utilities/solid-utilities.js';
 import { ProductionPanelCategory } from '../../../ui/production-chooser/production-chooser-helpers.js';
 import { getTextColors, getTownFocusInfo } from '/bz-flag-corps/ui-next/screens/city-banners/bz-city-banner.js';
+
+// safely test whether a layer is enabled
+function isLayerEnabled(layerType) {
+    if (!LensManager.layers.get(layerType)) return false;
+    return LensManager.isLayerEnabled(layerType);
+}
+class bzExtrasLayer {
+  // nothing to do here except exist
+  initLayer() { }
+  applyLayer() { }
+  removeLayer() { }
+}
+LensManager.registerLensLayer("bz-city-banner-extras", new bzExtrasLayer());
+import '/base-standard/ui/lenses/lens/continent-lens.js';
+for (const lensType of ["fxs-continent-lens"]) {
+  const lens = LensManager.lenses.get(lensType);
+  lens.activeLayers.add("bz-city-banner-extras");
+}
 
 var BannerType = /* @__PURE__ */ ((BannerType2) => {
   BannerType2["Town"] = "town";
@@ -249,6 +268,8 @@ function computeCapitalInfo(cityID, location) {
   };
 }
 function computeReligionInfo(cityID, location) {
+  let hasPantheon = false;  // TRIX
+  let pantheonType;  // TRIX
   let hasReligion = false;
   let urbanReligionType;
   let urbanReligionTooltip;
@@ -262,6 +283,8 @@ function computeReligionInfo(cityID, location) {
   if (!city || !city.isValid) {
     return location ? {
       isHolyCity,
+      hasPantheon,  // TRIX
+      pantheonType,  // TRIX
       hasReligion,
       urbanReligionType,
       urbanReligionTooltip,
@@ -271,6 +294,14 @@ function computeReligionInfo(cityID, location) {
       ruralReligionTooltip,
       ruralReligionTooltipArgs
     } : null;
+  }
+  const owner = Players.get(city.owner);
+  const pantheons = owner?.Religion.getPantheons();
+  hasPantheon = pantheons.length != 0 &&
+    city.Constructibles?.hasConstructible("BUILDING_ALTAR", false);
+  if (hasPantheon) {
+    const pantheonInfo = GameInfo.Beliefs.lookup(pantheons[0]);
+    pantheonType = pantheonInfo?.BeliefType;
   }
   const cityReligion = city.Religion;
   isHolyCity = cityReligion?.isHolyCity ?? false;
@@ -310,6 +341,8 @@ function computeReligionInfo(cityID, location) {
   }
   return {
     isHolyCity,
+    hasPantheon,  // TRIX
+    pantheonType,  // TRIX
     hasReligion,
     urbanReligionType,
     urbanReligionTooltip,
@@ -375,6 +408,7 @@ function computeStatusInfo(cityID, location) {
       statusTooltip: "",
       tradeNetworkHidden: true,
       tradeNetworkTooltip: "",
+      tradeNetworkDisconnected: false,
       hasUnrest: false,
       unrestTurns: 0,
       isBeingRazed: false,
@@ -395,7 +429,9 @@ function computeStatusInfo(cityID, location) {
       buildQueue: [],
       // TRIX
       townFocusInfo: {},
-      tradeNetworkConnections: [],
+      connectionsHidden: true,
+      connectionsTooltip: "",
+      connections: [],
       isInfected: false,
       happinessStage: {},
     } : null;
@@ -405,26 +441,21 @@ function computeStatusInfo(cityID, location) {
   const happinessStage = happinessStages
     .find(stage => stage.min <= happiness && happiness <= stage.max);
   const isInfected = city.isInfected;
-  const statusTooltip =
-    isInfected ? "LOC_UI_CITY_DETAILS_INFECTED" : happinessStage.name;
-  const statusIcon =
-    `url('${UI.getIconURL(isInfected ? "YIELD_PLAGUE" : happinessStage.icon, "YIELD")}')`;
-  const tradeNetworkConnections = [];
-  const ids = city.getConnectedCities() ?? [];
-  for (const id of ids) {
-      const conn = Cities.get(id);
-      if (conn) tradeNetworkConnections.push(conn); // ignore stale connections
-  }
+  const plagueTooltip = isInfected ? "LOC_UI_CITY_DETAILS_INFECTED" : null;
+  const plagueIcon = isInfected ? `url(${UI.getIconURL("YIELD_PLAGUE")})` : null;
+  const statusTooltip = happinessStage.name;
+  const statusIcon = `url('${UI.getIconURL(happinessStage.icon, "YIELD")}')`;
+  const connections = (city.getConnectedCities() ?? []).map(id => Cities.get(id))
+      .filter(c => c != null);  // ignore stale connections
+  const connectionsTooltip = Locale.compose(
+    "LOC_UI_CITY_DETAILS_NUMBER_OF_CONNECTIONS",
+    city.name, connections.length
+  );
+  const connectionsHidden = !isLayerEnabled("bz-city-banner-extras") ||
+    !connections.length && Players.get(cityID.owner).isMinor;
   const tradeNetworkDisconnected = city.Trade && !city.Trade.isInTradeNetwork();
-  const tradeNetworkHidden = false;  // !isLocalPlayerCity;
-  const tradeNetworkTooltip = [
-    tradeNetworkConnections.length || !tradeNetworkDisconnected ?
-    Locale.compose(
-      "LOC_UI_CITY_DETAILS_NUMBER_OF_CONNECTIONS",
-      city.name, tradeNetworkConnections.length
-    ) : null,
-    tradeNetworkDisconnected ? "{LOC_UI_CITY_STATUS_TRADE_NOT_CONNECTED} {LOC_UI_CITY_STATUS_TRADE_NOT_CONNECTED_DESCRIPTION}" : null,
-  ].filter(e => e).join("[n] [n]");
+  const tradeNetworkHidden = !tradeNetworkDisconnected;  // !isLocalPlayerCity;
+  const tradeNetworkTooltip = Locale.compose("{LOC_UI_CITY_STATUS_TRADE_NOT_CONNECTED} {LOC_UI_CITY_STATUS_TRADE_NOT_CONNECTED_DESCRIPTION}");
   let showProductionQueue = false;
   let prodPerTurn = 0;
   let turnsLeft = 0;
@@ -446,11 +477,13 @@ function computeStatusInfo(cityID, location) {
   return {
     visible: GameplayMap.getRevealedState(GameContext.localObserverID, city.location.x, city.location.y) != RevealedStates.HIDDEN,
     disabled: areCityBannersDisabled,
+    plagueTooltip,  // TRIX
+    plagueIcon,  // TRIX
     statusIcon,
     statusTooltip,
-    tradeNetworkDisconnected,  // TRIX
     tradeNetworkHidden,
     tradeNetworkTooltip,
+    tradeNetworkDisconnected,  // TRIX
     hasUnrest: city.Happiness?.hasUnrest ?? false,
     unrestTurns: Math.max(0, city.Happiness?.turnsOfUnrest ?? 0),
     isBeingRazed: city.isBeingRazed,
@@ -467,7 +500,9 @@ function computeStatusInfo(cityID, location) {
     buildQueue,
     // TRIX
     townFocusInfo,
-    tradeNetworkConnections,
+    connectionsHidden,
+    connectionsTooltip,
+    connections,
     isInfected,
     happinessStage,
   };
@@ -790,6 +825,9 @@ function createCityBannersModel() {
       }
     }
   }
+  function onLensLayerToggle(data) {  // TRIX
+    if (data.detail.layer == "bz-city-banner-extras") refreshAllStatusInfo();
+  }
   onMount(() => {
     engine.on("CityAddedToMap", onCityAddedToMap);
     engine.on("CityInitialized", onCityInitialized);
@@ -829,6 +867,8 @@ function createCityBannersModel() {
     engine.on("CityRazingStarted", onStatusChanged);  // TRIX
     engine.on("CityRazingStopped", onStatusChanged);  // TRIX
     engine.on("TraditionChanged", onTraditionChanged);  // TRIX
+    window.addEventListener(LensLayerDisabledEventName, onLensLayerToggle);  // TRIX
+    window.addEventListener(LensLayerEnabledEventName, onLensLayerToggle);  // TRIX
     window.addEventListener("ui-hide-city-banners", onGlobalHide);
     window.addEventListener("ui-show-city-banners", onGlobalShow);
   });
@@ -871,6 +911,8 @@ function createCityBannersModel() {
     engine.off("CityRazingStarted", onStatusChanged);  // TRIX
     engine.off("CityRazingStopped", onStatusChanged);  // TRIX
     engine.off("TraditionChanged", onTraditionChanged);  // TRIX
+    window.removeEventListener(LensLayerDisabledEventName, onLensLayerToggle);  // TRIX
+    window.removeEventListener(LensLayerEnabledEventName, onLensLayerToggle);  // TRIX
     window.removeEventListener("ui-hide-city-banners", onGlobalHide);
     window.removeEventListener("ui-show-city-banners", onGlobalShow);
     if (restoreVisibilityFrame !== void 0) {
