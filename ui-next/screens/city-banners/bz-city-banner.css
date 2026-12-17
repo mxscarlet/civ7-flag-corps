@@ -375,12 +375,16 @@
 .bz-flags .city-banner__religion-symbol-bg,
 .bz-flags .bz-city-banner__conquered,
 .bz-flags .bz-city-banner__connections-background {
+  pointer-events: auto;
   position: relative;
   height: 1.3333333333rem;
   width: 1.3333333333rem;
   margin: 0 0.1111111111rem;
   border-radius: 50%;
   filter: drop-shadow(0 0.1111111111rem 0 #0005);
+}
+.bz-flags .bz-city-banner__connections-background {
+  filter: drop-shadow(0 0.1666666667rem 0 #0005) drop-shadow(0 0 0.1111111111rem #000a);
 }
 .bz-flags.city-banner--hostile .city-banner__city-state-border,
 .bz-flags.city-banner--citystate .city-banner__city-state-border,

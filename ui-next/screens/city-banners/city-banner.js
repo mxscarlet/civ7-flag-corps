@@ -369,10 +369,10 @@ const CityBannerImpl = (props) => {
                     var _el$21 = _tmpl$10();
                     insert(_el$21, createComponent(Tooltip.Text, {
                       get text() {
-                        return props.data.religion.urbanReligionTooltip ?? "";
+                        return props.data.religion.pantheonTooltip ?? "";
                       },
                       get args() {
-                        return props.data.religion.urbanReligionTooltipArgs ?? [];
+                        return props.data.religion.pantheonTooltipArgs ?? [];
                       },
                       get children() {
                         var _el$22 = _tmpl$8();
