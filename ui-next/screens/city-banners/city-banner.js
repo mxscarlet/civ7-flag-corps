@@ -165,8 +165,8 @@ const CityBannerImpl = (props) => {
                     });
                   }
                 }), null);
-                // TRIX: add conquered icon to NAME, not RIGHT-CONTAINER
-                insert(_el$11, createComponent(Show, {
+                // TRIX: add conquered icon to STRETCH, not RIGHT-CONTAINER
+                insert(_el$2, createComponent(Show, {
                   get when() {
                     return props.data.conquered;
                   },
@@ -178,7 +178,7 @@ const CityBannerImpl = (props) => {
                       }
                     });
                   }
-                }), _el$12);
+                }), null);
                 // TRIX: add unrest & razing to STRETCH, not RIGHT-CONTAINER
                 insert(_el$2, createComponent(Show, {
                   get when() {

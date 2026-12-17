@@ -705,8 +705,10 @@
   position: absolute;
   height: 1.7777777778rem;
   width: 2.6666666667rem;
-  top: -1rem;
-  left: 0.8888888889rem;
+  top: -0.1111111111rem;
+  /* alternate metrics for centering in NAME instead of STRETCH */
+  /* top: -1rem; */
+  /* left: 0.8888888889rem; */
   margin: 0;
   transform: translateX(-50%) scale(1);
   background-image: url(blp:icon-conquered);
@@ -714,7 +716,8 @@
   /* background-color: #fffa;  /* DEBUG */
 }
 .bz-flags.city-banner--original-capital .city-banner__conquered-icon {
-  left: 0.7222222222rem;
+  /* alternate metrics for centering in NAME instead of STRETCH */
+  /* left: 0.7222222222rem; */
 }
 .bz-flags.city-banner--conquered .city-banner__conquered-icon {
   display: flex;
