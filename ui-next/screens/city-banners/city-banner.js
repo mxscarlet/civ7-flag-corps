@@ -1,5 +1,5 @@
 import { template, insert, use } from '../../../../core/vendor/solid-js/web/dist/web.js';
-import { createComponent, Show, createRenderEffect, Switch, Match, createEffect } from '../../../../core/vendor/solid-js/dist/solid.js';
+import { createComponent, Show, createRenderEffect, For, Switch, Match, createEffect } from '../../../../core/vendor/solid-js/dist/solid.js';
 import { Activatable } from '../../../../core/ui-next/components/activatable.js';
 import { Icon } from '../../../../core/ui-next/components/icon.js';
 import { L10n } from '../../../../core/ui-next/components/l10n.js';
@@ -367,25 +367,29 @@ const CityBannerImpl = (props) => {
                   },
                   get children() {
                     var _el$21 = _tmpl$10();
-                    insert(_el$21, createComponent(Tooltip.Text, {
-                      get text() {
-                        return props.data.religion.pantheonTooltip ?? "";
+                    createComponent(For, {
+                      get each() {
+                        return props.data.religion.pantheonInfo;
                       },
-                      get args() {
-                        return props.data.religion.pantheonTooltipArgs ?? [];
-                      },
-                      get children() {
-                        var _el$22 = _tmpl$8();
-                        insert(_el$22, createComponent(Icon, {
-                          get name() {
-                            return props.data.religion.pantheonType;
+                      children: (info, index) => {
+                        insert(_el$21, createComponent(Tooltip.Text, {
+                          get text() {
+                            return Locale.compose(info.Name);
                           },
-                          context: "RELIGION",
-                          "class": "city-banner__religion-symbol"
-                        }));
-                        return _el$22;
+                          get children() {
+                            var _el$22 = index() ? _tmpl$9() : _tmpl$8();
+                            insert(_el$22, createComponent(Icon, {
+                              get name() {
+                                return info.BeliefType;
+                              },
+                              context: "RELIGION",
+                              "class": "city-banner__religion-symbol"
+                            }));
+                            return _el$22;
+                          }
+                        }), index() ? _el$21.firstChild : null);
                       }
-                    }), null);
+                    });
                     return _el$21;
                   }
                 }), null);

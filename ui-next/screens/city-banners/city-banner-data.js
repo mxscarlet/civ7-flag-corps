@@ -269,8 +269,7 @@ function computeCapitalInfo(cityID, location) {
 }
 function computeReligionInfo(cityID, location) {
   let hasPantheon = false;  // TRIX
-  let pantheonType;  // TRIX
-  let pantheonTooltip;  // TRIX
+  let pantheonInfo;  // TRIX
   let hasReligion = false;
   let urbanReligionType;
   let urbanReligionTooltip;
@@ -285,8 +284,7 @@ function computeReligionInfo(cityID, location) {
     return location ? {
       isHolyCity,
       hasPantheon,  // TRIX
-      pantheonType,  // TRIX
-      pantheonTooltip,  // TRIX
+      pantheonInfo,  // TRIX
       hasReligion,
       urbanReligionType,
       urbanReligionTooltip,
@@ -301,11 +299,7 @@ function computeReligionInfo(cityID, location) {
   const pantheons = owner?.Religion.getPantheons();
   hasPantheon = pantheons.length != 0 &&
     city.Constructibles?.hasConstructible("BUILDING_ALTAR", false);
-  if (hasPantheon) {
-    const pantheonInfo = GameInfo.Beliefs.lookup(pantheons[0]);
-    pantheonType = pantheonInfo?.BeliefType;
-    pantheonTooltip = pantheonInfo?.Name;
-  }
+  if (hasPantheon) pantheonInfo = pantheons.map(p => GameInfo.Beliefs.lookup(p));
   const cityReligion = city.Religion;
   isHolyCity = cityReligion?.isHolyCity ?? false;
   const majorityReligion = GameInfo.Religions.lookup(cityReligion?.majorityReligion ?? -1);
@@ -345,8 +339,7 @@ function computeReligionInfo(cityID, location) {
   return {
     isHolyCity,
     hasPantheon,  // TRIX
-    pantheonType,  // TRIX
-    pantheonTooltip,  // TRIX
+    pantheonInfo,  // TRIX
     hasReligion,
     urbanReligionType,
     urbanReligionTooltip,
