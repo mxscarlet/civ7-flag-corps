@@ -8,23 +8,34 @@ import { createArraySignal } from '../../../../core/ui-next/utilities/solid-util
 import { ProductionPanelCategory } from '../../../ui/production-chooser/production-chooser-helpers.js';
 import { getTextColors, getTownFocusInfo } from '/bz-flag-corps/ui-next/screens/city-banners/bz-city-banner.js';
 
-// safely test whether a layer is enabled
-function isLayerEnabled(layerType) {
-    if (!LensManager.layers.get(layerType)) return false;
-    return LensManager.isLayerEnabled(layerType);
-}
 class bzConnectionLensLayer {
   // the layer class only handles configuration!
   // city banners provide the graphical elements.
   onLayerHotkeyListener = this.onLayerHotkey.bind(this);
+  lensVisible = false;  // layer enabled in Lens Toggles
+  listVisible = false;  // City List panel open
+  get isVisible() {
+    return this.lensVisible || this.listVisible;
+  }
   initLayer() {
     window.addEventListener("layer-hotkey", this.onLayerHotkeyListener);
   }
-  applyLayer() { }
-  removeLayer() { }
+  applyLayer(toggle=true) {
+    this.lensVisible ||= toggle;
+  }
+  removeLayer(toggle=true) {
+    this.lensVisible &&= !toggle;
+  }
   onLayerHotkey(hotkey) {
     if (hotkey.detail.name == "toggle-bz-connection-layer") {
-      LensManager.toggleLayer("bz-connection-layer");
+      if (this.listVisible) {
+        LensManager.toggleLayer("bz-city-list-layer", { force: false });
+        if (this.lensVisible) {
+          LensManager.toggleLayer("bz-connection-layer", { force: false });
+        }
+      } else {
+        LensManager.toggleLayer("bz-connection-layer");
+      }
     }
   }
   showInMinimap = {
@@ -35,7 +46,32 @@ class bzConnectionLensLayer {
       return "bzShowMapConnections";
   }
 }
-LensManager.registerLensLayer("bz-connection-layer", new bzConnectionLensLayer());
+const connectionLayer = new bzConnectionLensLayer();
+LensManager.registerLensLayer("bz-connection-layer", connectionLayer);
+class bzCityListLayer {
+  // helper layer to sync Connections with the City List
+  constructor(connectionLayer) {
+    this.connectionLayer = connectionLayer;
+  }
+  initLayer() {
+    this.connectionLayer.listVisible = false;
+  }
+  applyLayer() {
+    this.connectionLayer.listVisible = true;
+    this.connectionLayer.applyLayer(false);
+  }
+  removeLayer() {
+    this.connectionLayer.listVisible = false;
+    this.connectionLayer.applyLayer(false);
+  }
+  onLayerHotkey(hotkey) {
+    if (hotkey.detail.name == "toggle-bz-connection-layer") {
+      LensManager.toggleLayer("bz-connection-layer");
+    }
+  }
+}
+const cityListLayer = new bzCityListLayer(connectionLayer);
+LensManager.registerLensLayer("bz-city-list-layer", cityListLayer);
 const CONNECTION_LENSES = [
   "fxs-settler-lens",
   "fxs-continent-lens",
@@ -469,7 +505,7 @@ function computeStatusInfo(cityID, location) {
     "LOC_UI_CITY_DETAILS_NUMBER_OF_CONNECTIONS",
     city.name, connections.length
   );
-  const connectionsHidden = !isLayerEnabled("bz-connection-layer") ||
+  const connectionsHidden = !connectionLayer.isVisible;
     !connections.length && Players.get(cityID.owner).isMinor;
   const tradeNetworkDisconnected = city.Trade && !city.Trade.isInTradeNetwork();
   const tradeNetworkHidden = !tradeNetworkDisconnected;  // !isLocalPlayerCity;
@@ -845,6 +881,7 @@ function createCityBannersModel() {
   }
   function onLensLayerToggle(data) {  // TRIX
     if (data.detail.layer == "bz-connection-layer") refreshAllStatusInfo();
+    if (data.detail.layer == "bz-city-list-layer") refreshAllStatusInfo();
   }
   onMount(() => {
     engine.on("CityAddedToMap", onCityAddedToMap);
