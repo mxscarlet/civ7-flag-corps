@@ -20,8 +20,13 @@ class bzExtrasLayer {
   removeLayer() { }
 }
 LensManager.registerLensLayer("bz-city-banner-extras", new bzExtrasLayer());
+const CONNECTION_LENSES = [
+  "fxs-settler-lens",
+  "fxs-continent-lens",
+  "fxs-general-appeal-lens",
+];
 import '/base-standard/ui/lenses/lens/continent-lens.js';
-for (const lensType of ["fxs-continent-lens"]) {
+for (const lensType of CONNECTION_LENSES) {
   const lens = LensManager.lenses.get(lensType);
   lens.activeLayers.add("bz-city-banner-extras");
 }
