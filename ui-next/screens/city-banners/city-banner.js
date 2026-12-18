@@ -374,13 +374,13 @@ const CityBannerImpl = (props) => {
                       children: (info, index) => {
                         insert(_el$21, createComponent(Tooltip.Text, {
                           get text() {
-                            return Locale.compose(info.Name);
+                            return info.tooltip;
                           },
                           get children() {
                             var _el$22 = index() ? _tmpl$9() : _tmpl$8();
                             insert(_el$22, createComponent(Icon, {
                               get name() {
-                                return info.BeliefType;
+                                return info.type;
                               },
                               context: "RELIGION",
                               "class": "city-banner__religion-symbol"

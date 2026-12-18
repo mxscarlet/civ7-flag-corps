@@ -356,7 +356,20 @@ function computeReligionInfo(cityID, location) {
   const pantheons = owner?.Religion.getPantheons();
   hasPantheon = pantheons.length != 0 &&
     city.Constructibles?.hasConstructible("BUILDING_ALTAR", false);
-  if (hasPantheon) pantheonInfo = pantheons.map(p => GameInfo.Beliefs.lookup(p));
+  if (hasPantheon) {
+    pantheonInfo = pantheons.map(p => {
+      const info = GameInfo.Beliefs.lookup(p);
+      return {
+        type: info.BeliefType,
+        name: Locale.compose(info.Name),
+        tooltip: Locale.compose(
+          "[b]{1_Name}[/b][n]{2_Description}",
+          info.Name,
+          info.Description,
+        ),
+      };
+    });
+  }
   const cityReligion = city.Religion;
   isHolyCity = cityReligion?.isHolyCity ?? false;
   const majorityReligion = GameInfo.Religions.lookup(cityReligion?.majorityReligion ?? -1);
