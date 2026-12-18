@@ -389,8 +389,11 @@ function computeReligionInfo(cityID, location) {
       if (urbanPlayerRel) {
         hasReligion = true;
         urbanReligionType = urbanReligion.ReligionType;
-        urbanReligionTooltip = "{LOC_DISTRICT_URBAN_NAME}[N]{1_ReligionName}";
-        urbanReligionTooltipArgs = [urbanPlayerRel.getReligionName()];
+        urbanReligionTooltip = "LOC_BZ_PARENTHESIS";
+        urbanReligionTooltipArgs = [
+          urbanPlayerRel.getReligionName(),
+          "{LOC_DISTRICT_URBAN_NAME}",
+        ];
       }
     }
     const ruralReligion = GameInfo.Religions.lookup(cityReligion?.ruralReligion ?? -1);
@@ -401,8 +404,11 @@ function computeReligionInfo(cityID, location) {
         hasReligion = true;
         showRuralReligion = true;
         ruralReligionType = ruralReligion.ReligionType;
-        ruralReligionTooltip = "{LOC_DISTRICT_RURAL_NAME}[N]{1_ReligionName}";
-        ruralReligionTooltipArgs = [ruralPlayerRel.getReligionName()];
+        ruralReligionTooltip = "LOC_BZ_PARENTHESIS";
+        ruralReligionTooltipArgs = [
+          ruralPlayerRel.getReligionName(),
+          "{LOC_DISTRICT_RURAL_NAME}",
+        ];
       }
     }
   }
