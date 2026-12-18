@@ -18,6 +18,13 @@ class bzExtrasLayer {
   initLayer() { }
   applyLayer() { }
   removeLayer() { }
+  showInMinimap = {
+      labelKey: "LOC_UI_CITY_DETAILS_CONNECTIONS",
+      sortOrder: 43
+  };
+  getOptionName() {
+      return "bzShowMapConnections";
+  }
 }
 LensManager.registerLensLayer("bz-city-banner-extras", new bzExtrasLayer());
 const CONNECTION_LENSES = [
