@@ -452,24 +452,20 @@
   display: flex;
 }
 .bz-flags .city-banner__religion-symbol-bg {
-}
-.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol-bg {
-  background-color: #12151f;
-  border: 0.0555555556rem solid #c2c4cc;  /* var(--bz-color-accent-2); */
-}
-.bz-flags.city-banner--has-religion .city-banner__religion-symbol-bg {
   background-color: #dadada;  /* brighten translucent religion icons */
   border: 0.1111111111rem solid #333640;  /* var(--bz-color-primary-3); */
 }
-.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol {
-  top: -0.0555555556rem;
-  left: -0.0555555556rem;
-  background-size: 85%;
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol-bg {
+  background-color: #12151f;
+  border-color: #9da0a6;  /* var(--bz-color-accent-3); */
 }
-.bz-flags.city-banner--has-religion .city-banner__religion-symbol {
+.bz-flags .city-banner__religion-symbol {
   top: -0.1111111111rem;
   left: -0.1111111111rem;
   background-size: 90%;
+}
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol {
+  background-size: 75%;
 }
 .bz-flags .city-banner__trade-network-background {
   background-color: var(--bz-color-negative-bg);
