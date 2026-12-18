@@ -13,11 +13,20 @@ function isLayerEnabled(layerType) {
     if (!LensManager.layers.get(layerType)) return false;
     return LensManager.isLayerEnabled(layerType);
 }
-class bzExtrasLayer {
-  // nothing to do here except exist
-  initLayer() { }
+class bzConnectionLensLayer {
+  // the layer class only handles configuration!
+  // city banners provide the graphical elements.
+  onLayerHotkeyListener = this.onLayerHotkey.bind(this);
+  initLayer() {
+    window.addEventListener("layer-hotkey", this.onLayerHotkeyListener);
+  }
   applyLayer() { }
   removeLayer() { }
+  onLayerHotkey(hotkey) {
+    if (hotkey.detail.name == "toggle-bz-connection-layer") {
+      LensManager.toggleLayer("bz-connection-layer");
+    }
+  }
   showInMinimap = {
       labelKey: "LOC_UI_CITY_DETAILS_CONNECTIONS",
       sortOrder: 43
@@ -26,7 +35,7 @@ class bzExtrasLayer {
       return "bzShowMapConnections";
   }
 }
-LensManager.registerLensLayer("bz-city-banner-extras", new bzExtrasLayer());
+LensManager.registerLensLayer("bz-connection-layer", new bzConnectionLensLayer());
 const CONNECTION_LENSES = [
   "fxs-settler-lens",
   "fxs-continent-lens",
@@ -35,7 +44,7 @@ const CONNECTION_LENSES = [
 import '/base-standard/ui/lenses/lens/continent-lens.js';
 for (const lensType of CONNECTION_LENSES) {
   const lens = LensManager.lenses.get(lensType);
-  lens.activeLayers.add("bz-city-banner-extras");
+  lens.activeLayers.add("bz-connection-layer");
 }
 
 var BannerType = /* @__PURE__ */ ((BannerType2) => {
@@ -460,7 +469,7 @@ function computeStatusInfo(cityID, location) {
     "LOC_UI_CITY_DETAILS_NUMBER_OF_CONNECTIONS",
     city.name, connections.length
   );
-  const connectionsHidden = !isLayerEnabled("bz-city-banner-extras") ||
+  const connectionsHidden = !isLayerEnabled("bz-connection-layer") ||
     !connections.length && Players.get(cityID.owner).isMinor;
   const tradeNetworkDisconnected = city.Trade && !city.Trade.isInTradeNetwork();
   const tradeNetworkHidden = !tradeNetworkDisconnected;  // !isLocalPlayerCity;
@@ -835,7 +844,7 @@ function createCityBannersModel() {
     }
   }
   function onLensLayerToggle(data) {  // TRIX
-    if (data.detail.layer == "bz-city-banner-extras") refreshAllStatusInfo();
+    if (data.detail.layer == "bz-connection-layer") refreshAllStatusInfo();
   }
   onMount(() => {
     engine.on("CityAddedToMap", onCityAddedToMap);

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+    <InputActions>
+        <Replace ActionId="toggle-bz-connection-layer" DeviceType="Keyboard" Name="LOC_UI_CITY_DETAILS_CONNECTIONS" Description="LOC_UI_CITY_DETAILS_CONNECTIONS" />
+    </InputActions>
+    <InputContextConstraints>
+        <Replace ActionId="toggle-bz-connection-layer" ContextId="Unit"/>
+        <Replace ActionId="toggle-bz-connection-layer" ContextId="World"/>
+    </InputContextConstraints>
+    <InputActionDefaultGestures>
+        <Replace ActionId="toggle-bz-connection-layer" Index="0" GestureType="KBMouse" GestureData="KEY_SHIFT+KEY_N"/>
+    </InputActionDefaultGestures>
+</Database>

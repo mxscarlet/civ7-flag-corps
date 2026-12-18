@@ -626,6 +626,7 @@ const CityBanner = ComponentRegistry.register({
     "blp:focus_religious",
     "blp:focus_hub",
     "blp:focus_factory",
+    "blp:reinforcementArrow",
   ],
 });
 
