@@ -384,6 +384,9 @@
   filter: drop-shadow(0 0.1111111111rem 0 #0005);
 }
 .bz-flags .bz-city-banner__connections-background {
+  filter: none;
+}
+.bz-flags .bz-city-banner__connections {
   filter: drop-shadow(0 0.1666666667rem 0 #0005) drop-shadow(0 0 0.1111111111rem #000a);
 }
 .bz-flags.city-banner--hostile .city-banner__city-state-border,
@@ -407,7 +410,7 @@
 .bz-flags .city-banner__status-icon,
 .bz-flags .city-banner__religion-symbol,
 .bz-flags .city-banner__conquered-icon,
-.bz-flags .bz-city-banner__connections-icon {
+.bz-flags .bz-city-banner__connections-text {
   position: absolute;
   height: 1.3333333333rem;
   width: 1.3333333333rem;
@@ -481,12 +484,26 @@
   background-color: var(--bz-color-diplomacy-bg);
   border: 0.1111111111rem solid #afb7cf;  /* var(--bz-color-diplomacy-fg) */
 }
+.bz-flags .bz-city-banner__connections-left,
 .bz-flags .bz-city-banner__connections-background,
-.bz-flags .bz-city-banner__connections-icon {
+.bz-flags .bz-city-banner__connections-right,
+.bz-flags .bz-city-banner__connections-text {
   height: 1.5555555556rem;
   width: 1.5555555556rem;
 }
-.bz-flags .bz-city-banner__connections-icon {
+.bz-flags .bz-city-banner__connections-left,
+.bz-flags .bz-city-banner__connections-right {
+  background-image: url(blp:reinforcementArrow);
+  background-position: center left;
+  background-repeat: no-repeat;
+  background-size: 65% 50%;
+  filter: fxs-color-tint(var(--bz-color-diplomacy)) brightness(1.33);
+  margin: 0 -0.3333333333rem;
+}
+.bz-flags .bz-city-banner__connections-left {
+  transform: scale(-1, 1);  /* mirror */
+}
+.bz-flags .bz-city-banner__connections-text {
   line-height: 1.5555555556rem;
   text-align: center;
   color: white;

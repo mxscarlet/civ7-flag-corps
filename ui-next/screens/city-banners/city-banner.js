@@ -167,7 +167,7 @@ const CityBannerImpl = (props) => {
                 insert(_el$2, _el$17);
                 // TRIX: show connections at bottom center
                 // (but only when the Continent lens is active)
-                const connTemplate = template(`<div class="bz-city-banner__connections absolute -bottom-0\\.5 flex justify-center align-center pointer-events-auto"><div class="bz-city-banner__connections-background absolute"></div><div class="bz-city-banner__connections-icon absolute"></div></div>`);
+                const connTemplate = template(`<div class="bz-city-banner__connections absolute -bottom-0\\.5 flex justify-center align-center pointer-events-auto"><div class="bz-city-banner__connections-left relative"></div><div class="bz-city-banner__connections-background relative z-1"></div><div class="bz-city-banner__connections-right relative"></div><div class="bz-city-banner__connections-text absolute z-1"></div></div>`);
                 insert(_el$2, createComponent(Show, {
                   get when() {
                     return !props.data.status.connectionsHidden;
@@ -178,10 +178,10 @@ const CityBannerImpl = (props) => {
                         return props.data.status.connectionsTooltip;
                       },
                       get children() {
-                        var elConn = connTemplate(), elIcon = elConn.lastChild;
+                        var elConn = connTemplate(), elText = elConn.lastChild;
                         const connections = props.data.status.connections.length;
-                        elIcon.classList.add("font-body-xs");
-                        elIcon.textContent = connections;
+                        elText.classList.add("font-body-xs");
+                        elText.textContent = connections;
                         return elConn;
                       }
                     });
