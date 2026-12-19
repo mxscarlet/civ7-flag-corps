@@ -55,6 +55,7 @@ const CityBannerProduction = (props) => {
                   get value() {
                     return percent();
                   },
+                  ringTint: "#d24f36",  // TRIX bz-color-production L60
                   "class": "city-banner__ring city-banner__production-ring bg-cover bg-center flex size-9 self-center align-center pointer-events-auto",
                   get children() {
                     var _el$8 = _tmpl$6();
@@ -106,7 +107,8 @@ const CityBannerProduction = (props) => {
                   },
                   animationDuration: 1,
                   ringImage: `url("blp:progress_ring_triumph")`,
-                  ringTint: "rgb(143, 113, 71)",
+                  // ringTint: "rgb(143, 113, 71)",
+                  ringTint: "#d24f36",  // TRIX bz-color-production L60
                   get children() {
                     var _el$2 = _tmpl$();
                     createRenderEffect((_$p) => (_$p = currentProd().icon) != null ? _el$2.style.setProperty("background-image", _$p) : _el$2.style.removeProperty("background-image"));
