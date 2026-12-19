@@ -522,7 +522,7 @@ const CityBannerImpl = (props) => {
                       get children() {
                         const tmplFocusIcon = template(`<div class="bz-city-banner__town-focus-icon bg-center bg-cover bg-no-repeat size-9 absolute"></div>`);
                         var elFocusIcon = tmplFocusIcon();
-                        const icon = UI.getIconCSS(info.ProjectType);
+                        const icon = UI.getIconCSS(info.ProjectType, "FLAT");
                         createRenderEffect((_$p) => (_$p = icon) != null ? elFocusIcon.style.setProperty("background-image", _$p) : elFocusIcon.style.removeProperty("background-image"));
                         return elFocusIcon;
                       }
@@ -610,22 +610,29 @@ const CityBanner = ComponentRegistry.register({
   name: "CityBanner",
   createInstance: CityBannerImpl,
   images: [
-    "blp:fonticon_projects",
     "blp:focus_growth",
-    "blp:focus_farm",
     "blp:focus_farm",
     "blp:focus_mining",
     "blp:focus_trade",
     "blp:focus_fort",
     "blp:focus_urban",
     "blp:focus_resort",
-    "blp:focus_farm",
+    "blp:focus_hub",
+    "blp:focus_religious",
+    "blp:focus_factory",
+    "blp:focus_growth_flaticon",
+    "blp:focus_farm_flaticon",
+    "blp:focus_mining_flaticon",
+    "blp:focus_trade_flaticon",
+    "blp:focus_fort_flaticon",
+    "blp:focus_urban_flaticon",
+    "blp:focus_resort_flaticon",
+    "blp:focus_hub_flaticon",
+    "blp:focus_religious_flaticon",
+    "blp:focus_factory_flatIcon",
     "blp:project_gold",
     "blp:project_science",
     "blp:project_culture",
-    "blp:focus_religious",
-    "blp:focus_hub",
-    "blp:focus_factory",
     "blp:reinforcementArrow",
   ],
 });
