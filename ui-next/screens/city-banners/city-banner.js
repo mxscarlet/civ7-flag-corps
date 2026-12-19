@@ -1,5 +1,5 @@
 import { template, insert, use } from '../../../../core/vendor/solid-js/web/dist/web.js';
-import { createComponent, Show, createRenderEffect, Switch, Match, createEffect } from '../../../../core/vendor/solid-js/dist/solid.js';
+import { createComponent, Show, createRenderEffect, For, Switch, Match, createEffect } from '../../../../core/vendor/solid-js/dist/solid.js';
 import { Activatable } from '../../../../core/ui-next/components/activatable.js';
 import { Icon } from '../../../../core/ui-next/components/icon.js';
 import { L10n } from '../../../../core/ui-next/components/l10n.js';
@@ -77,6 +77,7 @@ const CityBannerImpl = (props) => {
         "city-banner--city-other": props.data.identity.bannerType == BannerType.City && !props.data.identity.isLocalPlayerCity,
         "city-banner--citystate": props.data.identity.bannerType == BannerType.CityState,
         "city-banner--village": props.data.identity.bannerType == BannerType.Village,
+        "city-banner--has-pantheon": props.data.religion.hasPantheon,
         "city-banner--has-religion": props.data.religion.hasReligion,
         "city-banner--conquered": props.data.conquered,
         "city-banner--unrest": props.data.status.hasUnrest,
@@ -88,9 +89,6 @@ const CityBannerImpl = (props) => {
         "bz-black-shadow": props.data.identity.playerColorLighting === "black",
         "bz-white-highlight": props.data.identity.playerColorLighting === "white",
         // TRIX: flags needed at top level
-        "city-banner--infected": props.data.status.isInfected,
-        "city-banner--unconnected": !props.data.status.tradeNetworkConnections.length,
-        "city-banner--disconnected": props.data.status.tradeNetworkDisconnected,
         "city-banner--capital": props.data.capital.isCapital,
         "city-banner--original-capital": props.data.capital.isOriginalCapital,
         "city-banner--original-capital-curr": props.data.capital.isOriginalCapitalCurrent,
@@ -165,20 +163,30 @@ const CityBannerImpl = (props) => {
                     });
                   }
                 }), null);
-                // TRIX: add conquered icon to NAME, not RIGHT-CONTAINER
-                insert(_el$11, createComponent(Show, {
+                // TRIX: move STATUS-RELIGION to top rack
+                insert(_el$2, _el$17);
+                // TRIX: show connections at bottom center
+                // (but only when the Continent lens is active)
+                const connTemplate = template(`<div class="bz-city-banner__connections absolute -bottom-0\\.5 flex justify-center align-center pointer-events-auto"><div class="bz-city-banner__connections-left relative"></div><div class="bz-city-banner__connections-background relative z-1"></div><div class="bz-city-banner__connections-right relative"></div><div class="bz-city-banner__connections-text absolute z-1"></div></div>`);
+                insert(_el$2, createComponent(Show, {
                   get when() {
-                    return props.data.conquered;
+                    return !props.data.status.connectionsHidden;
                   },
                   get children() {
                     return createComponent(Tooltip.Text, {
-                      text: "LOC_CITY_BANNER_CONQUERED_TOOLTIP",
+                      get text() {
+                        return props.data.status.connectionsTooltip;
+                      },
                       get children() {
-                        return _tmpl$15();
+                        var elConn = connTemplate(), elText = elConn.lastChild;
+                        const connections = props.data.status.connections.length;
+                        elText.classList.add("font-body-xs");
+                        elText.textContent = connections;
+                        return elConn;
                       }
                     });
                   }
-                }), _el$12);
+                }), null);
                 // TRIX: add unrest & razing to STRETCH, not RIGHT-CONTAINER
                 insert(_el$2, createComponent(Show, {
                   get when() {
@@ -307,17 +315,26 @@ const CityBannerImpl = (props) => {
                     });
                   }
                 }), null);
-                insert(_el$17, createComponent(Tooltip.Text, {
-                  get text() {
-                    return props.data.status.statusTooltip;
+                // TRIX: show INFECTED status separately
+                insert(_el$17, createComponent(Show, {
+                  get when() {
+                    return props.data.status.isInfected;
                   },
                   get children() {
-                    var _el$18 = _tmpl$7(), _el$19 = _el$18.firstChild, _el$20 = _el$19.nextSibling;
-                    createRenderEffect((_$p) => (_$p = props.data.status.statusIcon) != null ? _el$20.style.setProperty("background-image", _$p) : _el$20.style.removeProperty("background-image"));
-                    return _el$18;
+                    return createComponent(Tooltip.Text, {
+                      get text() {
+                        return props.data.status.plagueTooltip;
+                      },
+                      get children() {
+                        const infectedTemplate = template(`<div class="bz-city-banner__infected flex justify-center align-center pointer-events-auto"><div class="bz-city-banner__infected-background h-full w-full absolute"></div><div class="bz-city-banner__infected-icon absolute w-full h-full bg-no-repeat"></div></div>`);
+                        var _el$18 = infectedTemplate(), _el$19 = _el$18.firstChild, _el$20 = _el$19.nextSibling;
+                        createRenderEffect((_$p) => (_$p = props.data.status.plagueIcon) != null ? _el$20.style.setProperty("background-image", _$p) : _el$20.style.removeProperty("background-image"));
+                        return _el$18;
+                      }
+                    })
                   }
                 }), null);
-                // TRIX: move trade before religion
+                // TRIX: move network-disconnected icon to STATUS
                 insert(_el$17, createComponent(Show, {
                   get when() {
                     return !props.data.status.tradeNetworkHidden;
@@ -328,15 +345,52 @@ const CityBannerImpl = (props) => {
                         return props.data.status.tradeNetworkTooltip;
                       },
                       get children() {
-                        var elTrade = _tmpl$11(), elIcon = elTrade.lastChild;
-                        const connections =
-                          props.data.status.tradeNetworkConnections.length;
-                        const font = connections < 10 ? "font-body-xs" : "font-body-2xs";
-                        elIcon.classList.add(font);
-                        elIcon.textContent = connections;
-                        return elTrade;
+                        return _tmpl$11();
                       }
                     });
+                  }
+                }), null);
+                // TRIX: show happiness STATUS here
+                insert(_el$17, createComponent(Tooltip.Text, {
+                  get text() {
+                    return props.data.status.statusTooltip;
+                  },
+                  get children() {
+                    var _el$18 = _tmpl$7(), _el$19 = _el$18.firstChild, _el$20 = _el$19.nextSibling;
+                    createRenderEffect((_$p) => (_$p = props.data.status.statusIcon) != null ? _el$20.style.setProperty("background-image", _$p) : _el$20.style.removeProperty("background-image"));
+                    return _el$18;
+                  }
+                }), null);
+                insert(_el$17, createComponent(Show, {
+                  get when() {
+                    return props.data.religion.hasPantheon;
+                  },
+                  get children() {
+                    var _el$21 = _tmpl$10();
+                    createComponent(For, {
+                      get each() {
+                        return props.data.religion.pantheonInfo;
+                      },
+                      children: (info, index) => {
+                        insert(_el$21, createComponent(Tooltip.Text, {
+                          get text() {
+                            return info.tooltip;
+                          },
+                          get children() {
+                            var _el$22 = index() ? _tmpl$9() : _tmpl$8();
+                            insert(_el$22, createComponent(Icon, {
+                              get name() {
+                                return info.type;
+                              },
+                              context: "RELIGION",
+                              "class": "city-banner__religion-symbol"
+                            }));
+                            return _el$22;
+                          }
+                        }), index() ? _el$21.firstChild : null);
+                      }
+                    });
+                    return _el$21;
                   }
                 }), null);
                 insert(_el$17, createComponent(Show, {
@@ -389,8 +443,22 @@ const CityBannerImpl = (props) => {
                           }
                         });
                       }
-                    }), null);
+                    }), _el$21.firstChild);
                     return _el$21;
+                  }
+                }), null);
+                // TRIX: add conquered icon to STATUS, not RIGHT-CONTAINER
+                insert(_el$17, createComponent(Show, {
+                  get when() {
+                    return props.data.conquered;
+                  },
+                  get children() {
+                    return createComponent(Tooltip.Text, {
+                      text: "LOC_CITY_BANNER_CONQUERED_TOOLTIP",
+                      get children() {
+                        return _tmpl$15();
+                      }
+                    });
                   }
                 }), null);
                 insert(_el$26, createComponent(CityBannerPopulation, {
@@ -454,7 +522,7 @@ const CityBannerImpl = (props) => {
                       get children() {
                         const tmplFocusIcon = template(`<div class="bz-city-banner__town-focus-icon bg-center bg-cover bg-no-repeat size-9 absolute"></div>`);
                         var elFocusIcon = tmplFocusIcon();
-                        const icon = UI.getIconCSS(info.ProjectType);
+                        const icon = UI.getIconCSS(info.ProjectType, "FLAT");
                         createRenderEffect((_$p) => (_$p = icon) != null ? elFocusIcon.style.setProperty("background-image", _$p) : elFocusIcon.style.removeProperty("background-image"));
                         return elFocusIcon;
                       }
@@ -537,7 +605,37 @@ const CityBannerImpl = (props) => {
     }
   });
 };
-const CityBanner = ComponentRegistry.register("CityBanner", CityBannerImpl);
+// TRIX: preload images
+const CityBanner = ComponentRegistry.register({
+  name: "CityBanner",
+  createInstance: CityBannerImpl,
+  images: [
+    "blp:focus_growth",
+    "blp:focus_farm",
+    "blp:focus_mining",
+    "blp:focus_trade",
+    "blp:focus_fort",
+    "blp:focus_urban",
+    "blp:focus_resort",
+    "blp:focus_hub",
+    "blp:focus_religious",
+    "blp:focus_factory",
+    "blp:focus_growth_flaticon",
+    "blp:focus_farm_flaticon",
+    "blp:focus_mining_flaticon",
+    "blp:focus_trade_flaticon",
+    "blp:focus_fort_flaticon",
+    "blp:focus_urban_flaticon",
+    "blp:focus_resort_flaticon",
+    "blp:focus_hub_flaticon",
+    "blp:focus_religious_flaticon",
+    "blp:focus_factory_flatIcon",
+    "blp:project_gold",
+    "blp:project_science",
+    "blp:project_culture",
+    "blp:reinforcementArrow",
+  ],
+});
 
 export { CityBanner };
 //# sourceMappingURL=city-banner.js.map

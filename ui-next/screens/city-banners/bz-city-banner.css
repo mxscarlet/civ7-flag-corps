@@ -88,18 +88,18 @@
 }
 .bz-flags {
   /* town focus types */
-  --bz-color-growing-town-fg: #5db60c;  /* sampled from PROJECT_GROWTH */
-  --bz-color-growing-town-bg: var(--bz-color-primary-4);
-  --bz-color-factory-town-bg: #e1ba17;  /* var(--bz-color-economic) L80 */
-  --bz-color-farming-town-bg: #80b34d;  /* var(--bz-color-food) */
-  --bz-color-fishing-town-bg: #80b34d;  /* var(--bz-color-food) */
-  --bz-color-fort-town-bg: #af1b1c;  /* var(--bz-color-militaristic) */
-  --bz-color-hub-town-bg: #afb7cf;  /*var(--bz-color-diplomacy) */
-  --bz-color-mining-town-bg: #a33d29;  /* var(--bz-color-production) */
-  --bz-color-religious-center-bg: #5c5cd6;  /* var(--bz-color-culture) */
-  --bz-color-resort-town: #f5993d;  /* var(--bz-color-happiness) */
-  --bz-color-trading-outpost-bg: #e1b93c;  /* var(--bz-color-gold) L80 */
-  --bz-color-urban-center-bg: #255be4;  /* var(--bz-color-diplomatic) */
+  --bz-color-growing-town: #5db60c;  /* sampled from PROJECT_GROWTH */
+  --bz-color-growing-town-bg: #214502;  /* L35 */
+  --bz-color-factory-town: #ffd535;  /* var(--bz-color-economic-fg) */
+  --bz-color-farming-town: #80b34d;  /* var(--bz-color-food-fg) */
+  --bz-color-fishing-town: #80b34d;  /* var(--bz-color-food-fg) */
+  --bz-color-fort-town: #c53731;  /* var(--bz-color-militaristic) L55 */
+  --bz-color-hub-town: #afb7cf;  /*var(--bz-color-diplomacy-fg) */
+  --bz-color-mining-town: #d64b30;  /* var(--bz-color-production) L60 */
+  --bz-color-religious-center: #e5e5e5;  /* var(--bz-color-accent-1) */
+  --bz-color-resort-town: #f5993d;  /* var(--bz-color-happiness-fg) */
+  --bz-color-trading-outpost: #f6ce55;  /* var(--bz-color-gold-fg) */
+  --bz-color-urban-center: #90aafa;  /* 270° L75 (science/culture average) */
 }
 .bz-flags {
   /* city-state & independent power types */
@@ -337,13 +337,13 @@
 }
 /* STATUS-RELIGION: city-banner__status-religion relative flex flex-row */
 .bz-flags .city-banner__status-religion {
+  z-index: 2;
   position: absolute;
-  bottom: -0.9444444444rem;
-  left: -0.4444444444rem;  /* straddle */
+  height: 1.3333333333rem;
+  top: -0.2222222222rem;
+  justify-content: center;
+  align-items: center;
   /* background-color: #0aaa;  /* DEBUG */
-}
-.bz-flags.city-banner--original-capital .city-banner__status-religion {
-  left: -0.5555555556rem;  /* straddle */
 }
 /* STATUS, TRADE-NETWORK:
    city-banner__status flex justify-center align-center opacity-100 pointer-events-auto
@@ -360,25 +360,63 @@
    city-banner__trade-network-icon absolute w-full h-full bg-no-repeat */
 /* RELIGION-SYMBOL:
    city-banner__religion-symbol [religion-symbol--right] */
+.bz-flags .bz-city-banner__infected,
+.bz-flags .city-banner__trade-network,
 .bz-flags .city-banner__status,
-.bz-flags .city-banner__religion,
-.bz-flags .city-banner__trade-network {
+.bz-flags .city-banner__religion {
   position: relative;
 }
+.bz-flags .city-banner__religion {
+  flex-direction: row-reverse;
+}
+.bz-flags .bz-city-banner__infected-background,
+.bz-flags .city-banner__trade-network-background,
 .bz-flags .city-banner__status-background,
 .bz-flags .city-banner__religion-symbol-bg,
-.bz-flags .city-banner__trade-network-background {
+.bz-flags .bz-city-banner__conquered,
+.bz-flags .bz-city-banner__connections-background {
+  pointer-events: auto;
   position: relative;
-  height: 1.2222222222rem;
-  width: 1.2222222222rem;
+  height: 1.3333333333rem;
+  width: 1.3333333333rem;
   margin: 0 0.1111111111rem;
   border-radius: 50%;
+  filter: drop-shadow(0 0.1111111111rem 0 #0005);
 }
+.bz-flags .bz-city-banner__connections-background {
+  filter: none;
+}
+.bz-flags .bz-city-banner__connections {
+  filter: drop-shadow(0 0.1666666667rem 0 #0005) drop-shadow(0 0 0.1111111111rem #000a);
+}
+.bz-flags.city-banner--hostile .city-banner__city-state-border,
+.bz-flags.city-banner--citystate .city-banner__city-state-border,
+.bz-flags.city-banner--village .city-banner__city-state-border,
+.bz-flags .city-banner__city-state-ring {
+  /* overall banner shadow */
+  filter: drop-shadow(0 0.1666666667rem 0 #0005);
+}
+.bz-flags.city-banner--hostile .city-banner__city-state-ring,
+.bz-flags.city-banner--citystate .city-banner__city-state-ring,
+.bz-flags.city-banner--village .city-banner__city-state-ring {
+  /* don't cast internal shadows */
+  filter: none;
+}
+.bz-flags .city-banner__religion-symbol-bg.religion-bg--right {
+  margin-left: -0.4444444444rem;
+}
+.bz-flags .bz-city-banner__infected-icon,
+.bz-flags .city-banner__trade-network-icon,
 .bz-flags .city-banner__status-icon,
 .bz-flags .city-banner__religion-symbol,
-.bz-flags .city-banner__trade-network-icon {
-  height: 1.2222222222rem;
-  width: 1.2222222222rem;
+.bz-flags .city-banner__conquered-icon,
+.bz-flags .bz-city-banner__connections-text {
+  position: absolute;
+  height: 1.3333333333rem;
+  width: 1.3333333333rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
 }
 .bz-flags.city-banner--village .city-banner__status,
 .bz-flags .city-banner__status.hidden {
@@ -387,65 +425,84 @@
 .bz-flags .city-banner__status-background {
   background-color: var(--bz-color-primary-3);
 }
+.bz-flags.city-banner--unhappy .city-banner__status-background,
 .bz-flags.city-banner--angry .city-banner__status-background {
   background-color: var(--bz-color-negative);
+}
+.bz-flags.city-banner--angry .city-banner__status-background {
   filter: drop-shadow(0 0 0.333rem var(--bz-color-negative));
 }
+.bz-flags.city-banner--joyous .city-banner__status-background,
 .bz-flags.city-banner--ecstatic .city-banner__status-background {
-  background-color: white;
+  background-color: #fef1a1;
+}
+.bz-flags.city-banner--ecstatic .city-banner__status-background {
   filter: drop-shadow(0 0 0.333rem #fef1a1);
 }
-.bz-flags.city-banner--infected .city-banner__status-background {
-  background-color: var(--bz-color-negative);
-  filter: drop-shadow(0 0 0.111rem #cf0) drop-shadow(0 0 0.333rem #fd0);
+.bz-flags .bz-city-banner__infected-background {
+  background-color: #cc2222;  /* sampled from yield_plague icon */
 }
 .bz-flags .city-banner__status-icon {
   background-size: 150%;
-  background-position: center center;
+}
+.bz-flags .bz-city-banner__infected-icon {
+  background-size: 133%;
 }
 .bz-flags .city-banner__religion {
-  display: none;
-}
-.bz-flags.city-banner--has-religion .city-banner__religion {
   display: flex;
 }
 .bz-flags .city-banner__religion-symbol-bg {
-  position: relative;
   background-color: #dadada;  /* brighten translucent religion icons */
   border: 0.1111111111rem solid #333640;  /* var(--bz-color-primary-3); */
 }
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol-bg {
+  background-color: #12151f;
+  border-color: #9da0a6;  /* var(--bz-color-accent-3); */
+}
 .bz-flags .city-banner__religion-symbol {
-  position: absolute;
   top: -0.1111111111rem;
   left: -0.1111111111rem;
-  background-size: 95%;
+  background-size: 90%;
 }
-.bz-flags .city-banner__trade-network .city-banner__trade-network--hidden {
-  display: none;
+.bz-flags.city-banner--has-pantheon .city-banner__religion-symbol {
+  background-size: 75%;
 }
 .bz-flags .city-banner__trade-network-background {
-  background-color: var(--bz-color-primary-3);
-  border: 0.0555555556rem solid #8c7e62;  /* var(--bz-color-secondary-2) */
+  background-color: var(--bz-color-negative-bg);
+  border: 0.1111111111rem solid #cc2222;  /* sampled from yield_plague icon */
 }
 .bz-flags .city-banner__trade-network-icon {
-  background-size: 100%;
-  background-position: center center;
-  line-height: 1.2222222222rem;
+  background-image: url(blp:fi_trade_route_64);
+  fxs-background-image-tint: #ee3333;  /* plague red, brighter */
+  background-size: 90%;
+}
+.bz-flags .bz-city-banner__connections-background {
+  background-color: var(--bz-color-diplomacy-bg);
+  border: 0.1111111111rem solid #afb7cf;  /* var(--bz-color-diplomacy-fg) */
+}
+.bz-flags .bz-city-banner__connections-left,
+.bz-flags .bz-city-banner__connections-background,
+.bz-flags .bz-city-banner__connections-right,
+.bz-flags .bz-city-banner__connections-text {
+  height: 1.5555555556rem;
+  width: 1.5555555556rem;
+}
+.bz-flags .bz-city-banner__connections-left,
+.bz-flags .bz-city-banner__connections-right {
+  background-image: url(blp:reinforcementArrow);
+  background-position: center left;
+  background-repeat: no-repeat;
+  background-size: 65% 50%;
+  filter: fxs-color-tint(var(--bz-color-diplomacy)) brightness(1.33);
+  margin: 0 -0.3333333333rem;
+}
+.bz-flags .bz-city-banner__connections-left {
+  transform: scale(-1, 1);  /* mirror */
+}
+.bz-flags .bz-city-banner__connections-text {
+  line-height: 1.5555555556rem;
   text-align: center;
-  color: var(--bz-color-secondary-1);
-}
-.bz-flags.city-banner--disconnected .city-banner__trade-network-background {
-  border-color: #dc1e46;  /* var(--bz-color-negative) */
-  background-color: var(--bz-color-negative-bg);
-}
-.bz-flags.city-banner--disconnected .city-banner__trade-network-icon {
-  background-image: url(blp:fi_trade_route_64);
-  fxs-background-image-tint: var(--bz-color-negative);
   color: white;
-}
-.bz-flags.city-banner--unconnected .city-banner__trade-network-icon {
-  background-image: url(blp:fi_trade_route_64);
-  color: transparent;
 }
 /* POPULATION-CONTAINER:
    city-banner__population-container city-banner__queue-container
@@ -494,14 +551,6 @@
   line-height: 2rem;
   margin-top: 0.001px;
   /* background-color: #fffa;  /* DEBUG */
-}
-.bz-flags .city-banner__population-ring .fxs-ring-meter__ring-right,
-.bz-flags .city-banner__population-ring .fxs-ring-meter__ring-left {
-  filter: brightness(1.667) fxs-color-tint(var(--bz-color-food));
-}
-.bz-flags .city-banner__production-ring .fxs-ring-meter__ring-right,
-.bz-flags .city-banner__production-ring .fxs-ring-meter__ring-left {
-  filter: brightness(2.333) fxs-color-tint(var(--bz-color-production));
 }
 /* POPULATION-NUMBER:
    city-banner__population-number font-body-xs text-white top-0 w-full
@@ -572,41 +621,39 @@
   border-style: solid;
   /* background-color: #fffa;  /* DEBUG */
 }
-.bz-flags [bz-town-focus="PROJECT_GROWTH"] .bz-city-banner__town-focus-bg {
+.bz-flags [bz-town-focus].bz-inactive-focus .bz-city-banner__town-focus-bg {
   background-color: var(--bz-color-growing-town-bg);
+  border-color: black;  /* var(--bz-color-growing-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_FACTORY"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-factory-town-bg);
+  border-color: #ffd535;  /* var(--bz-color-factory-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_FISHING"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-fishing-town-bg);
+  border-color: #80b34d;  /* var(--bz-color-fishing-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_FORT"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-fort-town-bg);
+  border-color: #c53731;  /* var(--bz-color-fort-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_GRANARY"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-farming-town-bg);
+  border-color: #80b34d;  /* var(--bz-color-farming-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_INN"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-hub-town-bg);
+  border-color: #afb7cf;  /* var(--bz-color-hub-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_PRODUCTION"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-mining-town-bg);
+  border-color: #d64b30;  /* var(--bz-color-mining-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_RESORT"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-resort-town);
+  border-color: #f5993d;  /* var(--bz-color-resort-town); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_TEMPLE"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-religious-center-bg);
+  border-color: #e5e5e5;  /* var(--bz-color-religious-center); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_TRADE"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-trading-outpost-bg);
+  border-color: #f6ce55;  /* var(--bz-color-trading-outpost); */
 }
 .bz-flags [bz-town-focus="PROJECT_TOWN_URBAN_CENTER"] .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-urban-center-bg);
-}
-.bz-flags .bz-inactive-focus .bz-city-banner__town-focus-bg {
-  background-color: var(--bz-color-growing-town-bg);
+  border-color: #90aafa;  /* var(--bz-color-urban-center); */
 }
 /* BZ-TOWN-FOCUS-ICON:
    bz-city-banner__town-focus-icon bg-center bg-cover bg-no-repeat
@@ -615,48 +662,42 @@
   top: -0.2777777778rem;
   left: -0.2777777778rem;
   background-image: url(blp:focus_growth);
-  background-size: 100%;
+  background-size: 1.44444444rem;
   /* background-color: #fffa;  /* DEBUG */
 }
+.bz-flags [bz-town-focus].bz-inactive-focus .bz-city-banner__town-focus-icon,
+.bz-flags [bz-town-focus="PROJECT_GROWTH"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-growing-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_FACTORY"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-factory-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_FISHING"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-fishing-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_FORT"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-fort-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_GRANARY"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-farming-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_INN"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-hub-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_PRODUCTION"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-mining-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_RESORT"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-resort-town);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_TEMPLE"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-religious-center);
+}
+.bz-flags [bz-town-focus="PROJECT_TOWN_TRADE"] .bz-city-banner__town-focus-icon {
+  fxs-background-image-tint: var(--bz-color-trading-outpost);
+}
 .bz-flags [bz-town-focus="PROJECT_TOWN_URBAN_CENTER"] .bz-city-banner__town-focus-icon {
-  left: -0.25rem;
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_FACTORY"] .bz-city-banner__town-focus-icon,
-.bz-flags [bz-town-focus="PROJECT_TOWN_FORT"] .bz-city-banner__town-focus-icon,
-.bz-flags [bz-town-focus="PROJECT_TOWN_PRODUCTION"] .bz-city-banner__town-focus-icon,
-.bz-flags [bz-town-focus="PROJECT_TOWN_URBAN_CENTER"] .bz-city-banner__town-focus-icon {
-  filter: brightness(1.2);
-}
-.bz-flags .bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) brightness(1.7) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_FACTORY"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.7) brightness(2.0) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_FISHING"].bz-inactive-focus .bz-city-banner__town-focus-icon,
-.bz-flags [bz-town-focus="PROJECT_TOWN_GRANARY"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.7) brightness(2.1) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_FORT"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.7) brightness(2.2) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_INN"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) brightness(1.3) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_PRODUCTION"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.7) brightness(2.3) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_RESORT"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.5) brightness(1.7) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_TEMPLE"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.5) brightness(1.6) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_TRADE"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) brightness(1.4) fxs-color-tint(var(--bz-color-growing-town-fg));
-}
-.bz-flags [bz-town-focus="PROJECT_TOWN_URBAN_CENTER"].bz-inactive-focus .bz-city-banner__town-focus-icon {
-  filter: saturate(0) contrast(0.7) brightness(1.8) fxs-color-tint(var(--bz-color-growing-town-fg));
+  fxs-background-image-tint: var(--bz-color-urban-center);
 }
 /* CITY-STATE-CONTAINER: city-banner__city-state-container justify-center */
 .bz-flags .city-banner__city-state-container {
@@ -694,27 +735,17 @@
 }
 /* CONQUERED: flex-auto -mr-3 flex flex-col */
 .bz-flags .bz-city-banner__conquered {
-  position: relative;
-  margin: 0;
-  left: 50%;
+  /* defined with status-religion-trade icons below */
 }
 /* CONQUERED-ICON:
    city-banner__conquered-icon relative size-14 -mr-6 bg-cover bg-no-repeat flex */
 .bz-flags .city-banner__conquered-icon {
+  /* more settings with status-religion selectors above */
   display: none;
-  position: absolute;
-  height: 1.7777777778rem;
-  width: 2.6666666667rem;
-  top: -1rem;
-  left: 0.8888888889rem;
   margin: 0;
-  transform: translateX(-50%) scale(1);
-  background-image: url(blp:icon-conquered);
-  background-position: center;
+  background-image: url(blp:dip_icon_conquered);
+  background-size: 100%;
   /* background-color: #fffa;  /* DEBUG */
-}
-.bz-flags.city-banner--original-capital .city-banner__conquered-icon {
-  left: 0.7222222222rem;
 }
 .bz-flags.city-banner--conquered .city-banner__conquered-icon {
   display: flex;

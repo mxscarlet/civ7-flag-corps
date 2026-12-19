@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="bz-flag-corps" version="40002"
+<Mod id="bz-flag-corps" version="40003"
     xmlns="ModInfo">
     <Properties>
         <Name>LOC_MOD_BZ_FLAG_CORPS_NAME</Name>
-        <Version>4.0.2</Version>
+        <Version>4.0.3</Version>
         <Description>LOC_MOD_BZ_FLAG_CORPS_DESCRIPTION</Description>
-        <Authors>beezany</Authors>
+        <Authors>mxscarlet</Authors>
         <URL>https://forums.civfanatics.com/resources/flag-corps.32132/</URL>
         <Package>Mod</Package>
         <AffectsSavedGames>0</AffectsSavedGames>
@@ -26,6 +26,12 @@
                 <LoadOrder>1001</LoadOrder>
             </Properties>
             <Actions>
+                <UIScripts>
+                    <Item>ui/options/editors/bz-editor-keyboard-mapping.js</Item>
+                </UIScripts>
+                <UpdateDatabase>
+                    <Item>config/bz-input.xml</Item>
+                </UpdateDatabase>
                 <UpdateText>
                     <Item>text/en_us/InGameText.xml</Item>
                     <Item locale="de_DE">text/de_DE/InGameText.xml</Item>
@@ -59,9 +65,14 @@
                 </ImportFiles>
                 <UIScripts>
                     <Item>ui/district/bz-district-health.js</Item>
+                    <Item>ui/input/bz-hotkey-manager.js</Item>
+                    <Item>ui/options/editors/bz-editor-keyboard-mapping.js</Item>
                     <Item>ui/tooltips/bz-city-tooltip.js</Item>
                     <Item>ui/unit-flags/bz-unit-flags.js</Item>
                 </UIScripts>
+                <UpdateIcons>
+                    <Item>icons/bz-project-icons.xml</Item>
+                </UpdateIcons>
                 <UpdateText>
                     <Item>text/en_us/InGameText.xml</Item>
                     <Item locale="de_DE">text/de_DE/InGameText.xml</Item>
