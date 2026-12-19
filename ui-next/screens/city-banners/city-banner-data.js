@@ -77,7 +77,9 @@ const CONNECTION_LENSES = [
   "fxs-continent-lens",
   "fxs-general-appeal-lens",
 ];
+import '/base-standard/ui/lenses/lens/settler-lens.js';
 import '/base-standard/ui/lenses/lens/continent-lens.js';
+import '/base-standard/ui/lenses/lens/general-appeal-lens.js';
 for (const lensType of CONNECTION_LENSES) {
   const lens = LensManager.lenses.get(lensType);
   lens.activeLayers.add("bz-connection-layer");
