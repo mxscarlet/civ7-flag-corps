@@ -526,7 +526,7 @@ function computeStatusInfo(cityID, location) {
     "LOC_UI_CITY_DETAILS_NUMBER_OF_CONNECTIONS",
     city.name, connections.length
   );
-  const connectionsHidden = !connectionLayer.isVisible;
+  const connectionsHidden = !connectionLayer.isVisible ||
     !connections.length && Players.get(cityID.owner).isMinor;
   const tradeNetworkDisconnected = city.Trade && !city.Trade.isInTradeNetwork();
   const tradeNetworkHidden = !tradeNetworkDisconnected;  // !isLocalPlayerCity;
