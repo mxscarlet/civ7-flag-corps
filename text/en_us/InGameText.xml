@@ -40,5 +40,9 @@
         <Replace Tag="LOC_OPTIONS_GROUP_BZ_MODS">
             <Text>trixie’s mods</Text>
         </Replace>
+        <Replace Tag="LOC_UI_KBM_MAPPING_TOGGLE_BZ_CONNECTION_LAYER">
+            <Text>{LOC_UI_MINI_MAP_DECORATION}: {LOC_UI_CITY_DETAILS_CONNECTIONS}</Text>
+        </Replace>
     </EnglishText>
 </Database>
+<!-- vim: set sw=4 et : -->

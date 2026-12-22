@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
     <InputActions>
-        <Replace ActionId="toggle-bz-connection-layer" DeviceType="Keyboard" Name="LOC_UI_CITY_DETAILS_CONNECTIONS" Description="LOC_UI_CITY_DETAILS_CONNECTIONS" />
+        <Replace ActionId="toggle-bz-connection-layer" DeviceType="Keyboard" Name="LOC_UI_KBM_MAPPING_TOGGLE_BZ_CONNECTION_LAYER" Description="LOC_UI_KBM_MAPPING_TOGGLE_BZ_CONNECTION_LAYER" />
     </InputActions>
     <InputContextConstraints>
         <Replace ActionId="toggle-bz-connection-layer" ContextId="Unit"/>
