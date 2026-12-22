@@ -515,7 +515,7 @@ class bzCityTooltip {
                 this.settlementType = imp?.info.Name ?? null;
             }
         } else if (this.owner.isMinor) {
-            this.settlementType = "LOC_BZ_SETTLEMENT_CITY_STATE";
+            this.settlementType = "LOC_CIVILIZATION_CITY_STATE_NAME";
         } else if (this.city.isCapital) {
             this.settlementType = this.city.isOriginalCapital ?
                 "LOC_CAPITAL_SELECT_PROMOTION_CAPITAL" :
@@ -734,7 +734,7 @@ class bzCityTooltip {
         if (!this.connections) return;
         const size = metrics.table.spacing.css;
         const small = metrics.sizes(2/3 * metrics.table.spacing.rem).css;
-        this.renderTitleHeading("LOC_BZ_SETTLEMENT_CONNECTIONS");
+        this.renderTitleHeading("LOC_UI_CITY_DETAILS_CONNECTIONS");
         const tt = document.createElement("div");
         tt.classList.value = "flex justify-center text-xs";
         const rows = [];
