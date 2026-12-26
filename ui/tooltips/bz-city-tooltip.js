@@ -745,16 +745,18 @@ class bzCityTooltip {
     }
     renderConnections() {
         if (!this.connections) return;
-        const size = metrics.table.spacing.css;
-        this.renderTitleHeading("LOC_UI_CITY_DETAILS_CONNECTIONS");
-        const tt = document.createElement("div");
-        tt.classList.value = "flex justify-center text-xs";
-        const rows = [];
         const connections = [
             ...this.connections.cities,
             ...this.connections.growing,
             ...this.connections.focused,
         ];
+        this.renderTitleHeading(Locale.compose(
+            "LOC_BZ_PARENTHESIS", "LOC_BZ_SETTLEMENT_CONNECTIONS", connections.length
+        ));
+        const tt = document.createElement("div");
+        tt.classList.value = "flex justify-center text-xs";
+        const size = metrics.table.spacing.css;
+        const rows = [];
         for (const conn of connections) {
             const row = document.createElement("div");
             row.classList.value = "relative flex justify-start items-center";
