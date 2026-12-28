@@ -770,6 +770,15 @@ function createCityBannersModel() {
   function onStatusChanged(data) {
     updateBanner(data.cityID, "status", computeStatusInfo(data.cityID, getVillageLocation(data.cityID)));
   }
+  function onConstructibleChanged(data) {
+    // TRIX: update status + check for pantheon update
+    const cityID = GameplayMap.getOwningCityFromXY(data.location.x, data.location.y);
+    updateBanner(cityID, "status", computeStatusInfo(cityID, getVillageLocation(cityID)));
+    if (data.constructibleType == Game.getHash("BUILDING_ALTAR")) {
+      updateBanner(cityID, "religion", computeReligionInfo(cityID));
+    }
+    // updateBanner(data.cityID, "status", computeStatusInfo(data.cityID, getVillageLocation(data.cityID)));
+  }
   function onPlotVisibilityChanged(data) {
     for (const cityID of cityIds()) {
       const location = getVillageLocation(cityID) ?? Cities.get(cityID)?.location;
@@ -940,11 +949,13 @@ function createCityBannersModel() {
     engine.on("PlotVisibilityChanged", onPlotVisibilityChanged);
     engine.on("ResourceAssigned", onResourceChanged);
     engine.on("ResourceUnassigned", onResourceChanged);
-    engine.on("CityRazingStarted", onStatusChanged);  // TRIX
-    engine.on("CityRazingStopped", onStatusChanged);  // TRIX
-    engine.on("TraditionChanged", onTraditionChanged);  // TRIX
-    window.addEventListener(LensLayerDisabledEventName, onLensLayerToggle);  // TRIX
-    window.addEventListener(LensLayerEnabledEventName, onLensLayerToggle);  // TRIX
+    // TRIX
+    engine.on("CityRazingStarted", onStatusChanged);
+    engine.on("CityRazingStopped", onStatusChanged);
+    engine.on("ConstructibleAddedToMap", onConstructibleChanged);
+    engine.on("TraditionChanged", onTraditionChanged);
+    window.addEventListener(LensLayerDisabledEventName, onLensLayerToggle);
+    window.addEventListener(LensLayerEnabledEventName, onLensLayerToggle);
     window.addEventListener("ui-hide-city-banners", onGlobalHide);
     window.addEventListener("ui-show-city-banners", onGlobalShow);
   });
@@ -984,11 +995,13 @@ function createCityBannersModel() {
     engine.off("PlotVisibilityChanged", onPlotVisibilityChanged);
     engine.off("ResourceAssigned", onResourceChanged);
     engine.off("ResourceUnassigned", onResourceChanged);
-    engine.off("CityRazingStarted", onStatusChanged);  // TRIX
-    engine.off("CityRazingStopped", onStatusChanged);  // TRIX
-    engine.off("TraditionChanged", onTraditionChanged);  // TRIX
-    window.removeEventListener(LensLayerDisabledEventName, onLensLayerToggle);  // TRIX
-    window.removeEventListener(LensLayerEnabledEventName, onLensLayerToggle);  // TRIX
+    // TRIX
+    engine.off("CityRazingStarted", onStatusChanged);
+    engine.off("CityRazingStopped", onStatusChanged);
+    engine.off("ConstructibleAddedToMap", onConstructibleChanged);
+    engine.off("TraditionChanged", onTraditionChanged);
+    window.removeEventListener(LensLayerDisabledEventName, onLensLayerToggle);
+    window.removeEventListener(LensLayerEnabledEventName, onLensLayerToggle);
     window.removeEventListener("ui-hide-city-banners", onGlobalHide);
     window.removeEventListener("ui-show-city-banners", onGlobalShow);
     if (restoreVisibilityFrame !== void 0) {
