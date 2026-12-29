@@ -16,6 +16,7 @@ export default [
         languageOptions: {
             globals: {
                 Autoplay: "readonly",
+                Camera: "readonly",
                 Cities: "readonly",
                 CityCommandTypes: "readonly",
                 CityGovernmentLevels: "readonly",
@@ -36,6 +37,7 @@ export default [
                 GrowthTypes: "readonly",
                 IndependentRelationship: "readonly",
                 Input: "readonly",
+                InputActionStatuses: "readonly",
                 Loading: "readonly",
                 Locale: "readonly",
                 MapCities: "readonly",

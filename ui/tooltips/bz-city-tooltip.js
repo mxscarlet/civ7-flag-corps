@@ -2,7 +2,6 @@ import TooltipManager from '/core/ui/tooltips/tooltip-manager.js';
 import { getTownFocusInfo } from '/bz-flag-corps/ui-next/screens/city-banners/bz-city-banner.js';
 
 const BZ_TARGETS = [
-    ".bz-city-banner__conquered",
     ".bz-city-banner__town-focus-container",
     ".city-banner__capital-star",
     ".city-banner__city-state-container",
@@ -10,6 +9,10 @@ const BZ_TARGETS = [
     ".city-banner__original-capital-star",
     ".city-banner__queue-container",
     ".city-banner__status-religion",
+    ".bz-city-banner__conquered",
+    ".bz-city-banner__infected",
+    ".city-banner__trade-network",
+    ".bz-city-banner__connections",
 ];
 
 // custom & adapted icons
@@ -72,6 +75,19 @@ const BZ_COLOR = {
     scientific: "#4d7c96",
     economic: "#ffd553",
     cultural: "#892bb3",
+};
+const BZ_FOCUS_COLOR = {
+  PROJECT_GROWTH: "#5db60c",  /* sampled from PROJECT_GROWTH */
+  PROJECT_TOWN_FACTORY: "#ffd535",  /* var(--bz-color-economic-fg) */
+  PROJECT_TOWN_GRANARY: "#80b34d",  /* var(--bz-color-food-fg) */
+  PROJECT_TOWN_FISHING: "#80b34d",  /* var(--bz-color-food-fg) */
+  PROJECT_TOWN_FORT: "#c53731",  /* var(--bz-color-militaristic) L55 */
+  PROJECT_TOWN_INN: "#afb7cf",  /*var(--bz-color-diplomacy-fg) */
+  PROJECT_TOWN_PRODUCTION: "#d64b30",  /* var(--bz-color-production) L60 */
+  PROJECT_TOWN_TEMPLE: "#e5e5e5",  /* var(--bz-color-accent-1) */
+  PROJECT_TOWN_RESORT: "#f5993d",  /* var(--bz-color-happiness-fg) */
+  PROJECT_TOWN_TRADE: "#f6ce55",  /* var(--bz-color-gold-fg) */
+  PROJECT_TOWN_URBAN_CENTER: "#90aafa",  /* 270° L75 (science/culture average) */
 };
 const BZ_ALERT = {
     primary: { "background-color": BZ_COLOR.primary },
@@ -512,7 +528,7 @@ class bzCityTooltip {
                 this.settlementType = imp?.info.Name ?? null;
             }
         } else if (this.owner.isMinor) {
-            this.settlementType = "LOC_BZ_SETTLEMENT_CITY_STATE";
+            this.settlementType = "LOC_CIVILIZATION_CITY_STATE_NAME";
         } else if (this.city.isCapital) {
             this.settlementType = this.city.isOriginalCapital ?
                 "LOC_CAPITAL_SELECT_PROMOTION_CAPITAL" :
@@ -667,7 +683,7 @@ class bzCityTooltip {
             if (!this.owner.isMinor) {
                 // broken independent player, recycled from a city-state
                 const size = "1.3333333333rem";
-                const warning = docIcon("ATTENTION", size, size, "self-center", "-mb-2");
+                const warning = docIcon("ATTENTION", size, null, "self-center", "-mb-2");
                 // title.nextSibling.appendChild(warning);
                 this.container.appendChild(warning);
             }
@@ -729,26 +745,30 @@ class bzCityTooltip {
     }
     renderConnections() {
         if (!this.connections) return;
-        const size = metrics.table.spacing.css;
-        const small = metrics.sizes(2/3 * metrics.table.spacing.rem).css;
-        this.renderTitleHeading("LOC_BZ_SETTLEMENT_CONNECTIONS");
-        const tt = document.createElement("div");
-        tt.classList.value = "flex justify-center text-xs";
-        const rows = [];
         const connections = [
             ...this.connections.cities,
             ...this.connections.growing,
             ...this.connections.focused,
         ];
+        this.renderTitleHeading(Locale.compose(
+            "LOC_BZ_PARENTHESIS", "LOC_BZ_SETTLEMENT_CONNECTIONS", connections.length
+        ));
+        const tt = document.createElement("div");
+        tt.classList.value = "flex justify-center text-xs";
+        const size = metrics.table.spacing.css;
+        const rows = [];
         for (const conn of connections) {
             const row = document.createElement("div");
             row.classList.value = "relative flex justify-start items-center";
             row.style.minHeight = row.style.lineHeight = size;
             if (conn.isTown) {
                 const focus = getTownFocus(conn);
-                row.appendChild(docIcon(focus.icon, size, size));
+                const iconCSS = UI.getIconCSS(focus.icon, "FLAT");
+                const icon = docIcon(iconCSS, size);
+                icon.style.filter = `fxs-color-tint(${BZ_FOCUS_COLOR[focus.icon]})`;
+                row.appendChild(icon);
             } else {
-                row.appendChild(docIcon("YIELD_CITIES", size, small));
+                row.appendChild(docIcon("YIELD_CITIES", size));
             }
             const name = document.createElement("div");
             name.classList.value = "max-w-36 mx-1 text-left font-fit-shrink truncate";
@@ -796,7 +816,6 @@ class bzCityTooltip {
             },
         ];
         const size = metrics.table.spacing.css;
-        const small = metrics.sizes(5/6 * metrics.table.spacing.rem).css;
         if (food.isGrowing) {
             const row = document.createElement("div");
             row.classList.value =
@@ -804,7 +823,7 @@ class bzCityTooltip {
             row.style.backgroundColor = `${BZ_COLOR.food}55`;
             row.style.minHeight = size;
             row.style.marginTop = metrics.body.leading.half.px;
-            row.appendChild(docIcon("YIELD_FOOD", size, small, "-mx-1"));
+            row.appendChild(docIcon("YIELD_FOOD", size, "80%", "-mx-1"));
             const current = Locale.compose("LOC_BZ_GROUPED_DIGITS", food.current);
             const threshold = Locale.compose("LOC_BZ_GROUPED_DIGITS", food.threshold);
             const progress = `${current} / ${threshold}`;
@@ -821,7 +840,7 @@ class bzCityTooltip {
             const row = document.createElement("div");
             row.classList.value = "flex justify-start";
             row.style.minHeight = size;
-            row.appendChild(docIcon(item.icon, size, small, "-mx-0\\.5"));
+            row.appendChild(docIcon(item.icon, size, "80%", "-mx-0\\.5"));
             row.appendChild(docText(item.label, "text-left flex-auto ml-1\\.5"));
             const value = docText(item.value, "ml-2 text-right");
             row.appendChild(value);
@@ -900,7 +919,7 @@ class bzCityTooltip {
         tt.ariaLabel = ariaLabel;
         const size = metrics.yields.spacing.css;
         const iconCSS = UI.getIconCSS(col.type, "YIELD");
-        const icon = docIcon(iconCSS, size, size, "self-center", "shadow");
+        const icon = docIcon(iconCSS, size, null, "self-center", "shadow");
         tt.appendChild(icon);
         const value = docText(col.value.toFixed(), "self-center text-center");
         value.style.fontSize = metrics.yields.size.css;

@@ -77,6 +77,7 @@ const CityBannerPopulation = (props) => {
                 get value() {
                   return currentFood();
                 },
+                ringTint: "#80b34d",  // TRIX bz-color-food
                 "class": "city-banner__ring city-banner__population-ring bg-cover bg-center flex size-9 self-center align-center",
                 get children() {
                   var _el$2 = _tmpl$();
@@ -117,7 +118,8 @@ const CityBannerPopulation = (props) => {
                       },
                       animationDuration: 1,
                       ringImage: `url("blp:progress_ring_triumph")`,
-                      ringTint: "rgba(73, 209, 130, 1)",
+                      // ringTint: "rgba(73, 209, 130, 1)",
+                      ringTint: "#80b34d",  // TRIX bz-color-food
                       get children() {
                         var _el$6 = _tmpl$4();
                         insert(_el$6, currentPopulation);
