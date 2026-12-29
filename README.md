@@ -1,4 +1,4 @@
-# Flag Corps 4.0.3
+# Flag Corps 4.1.0
 better banners and flags
 
 ## improves city banner design
